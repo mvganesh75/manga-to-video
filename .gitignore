@@ -1,0 +1,48 @@
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Environment & secrets
+.env
+.env.*
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Generated media & workspace data (too large for Git)
+manga/
+output/
+temp_clips/
+*.mp4
+*.mp3
+*.wav
+
+# IDE / OS
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
+
+.env.*
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Generated media & workspace data (too large for Git)
+manga/
+output/
+temp_clips/
+*.mp4
+*.mp3
+*.wav
+
+# IDE / OS
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
