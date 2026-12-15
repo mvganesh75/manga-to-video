@@ -2,7 +2,7 @@
 pipeline/summary_generator.py
 Analyzes chapter dialogue and visual script to dynamically generate:
 1. High-retention video intro hook voiceover scripts tailored to that specific chapter.
-2. High-CTR YouTube titles tailored to the chapter's actual characters and scandalous moments.
+2. High-CTR YouTube titles tailored to the chapter's actual story moments.
 3. YouTube video descriptions with synopsis, timestamps, and hashtags.
 4. Thumbnail 2-line punchy hook text for the dynamic thumbnail generator.
 """
@@ -15,11 +15,11 @@ from typing import Dict, Any, List, Optional, Tuple
 
 # Known common series tropes and themes mapped to punchy thumbnail hooks
 DRAMA_HOOK_PRESETS = [
-    (["secret", "masturbat", "bedroom", "touch", "body", "look"], ("FORBIDDEN", "SECRET DEAL!")),
-    (["beach", "oil", "lather", "swap", "swimsuit", "sunbathe"], ("HE ASKED", "TO SWAP?!")),
-    (["confiscate", "game", "brat", "friend", "club"], ("CAUGHT IN", "THE ACT!")),
-    (["virgin", "recording", "practice", "slide", "wish"], ("A SCANDALOUS", "PROPOSAL!")),
-    (["mom", "stepmom", "neighbor", "hard", "watching"], ("SHE CAUGHT", "HIM WATCHING!")),
+    (["secret", "hide", "truth", "mystery", "discover"], ("THE SECRET", "REVEALED!")),
+    (["battle", "fight", "power", "attack", "enemy", "sword"], ("AN EPIC", "SHOWDOWN!")),
+    (["confiscate", "caught", "trouble", "friend", "school"], ("CAUGHT IN", "THE MOMENT!")),
+    (["promise", "deal", "pact", "plan", "agreement"], ("A RISKY", "PROMISE!")),
+    (["betray", "shock", "twist", "believe", "never"], ("SHOCKING", "TWIST!")),
 ]
 
 
@@ -76,15 +76,12 @@ class ChapterSummaryGenerator:
 
         full_text = " ".join(dialogue_lines).lower()
 
-        # 1. Detect Character Names
+        # 1. Detect Character Names (common capitalized proper nouns if available)
         detected_characters = []
-        for name in ["Goeun", "Eunnam", "Jidong", "Jayeong", "Hayoung", "Sora"]:
-            if name.lower() in full_text:
-                detected_characters.append(name)
 
         # 2. Select Dynamic Thumbnail Hook Text (2-line punch)
-        selected_hook_top = "FORBIDDEN"
-        selected_hook_bottom = "SECRET DEAL!"
+        selected_hook_top = "THE STORY"
+        selected_hook_bottom = "UNFOLDS!"
 
         for keywords, (top_text, bottom_text) in DRAMA_HOOK_PRESETS:
             match_score = sum(1 for kw in keywords if kw in full_text)
@@ -96,46 +93,46 @@ class ChapterSummaryGenerator:
         # 3. Formulate Dynamic Intro Hook Script (Spoken in Video)
         if detected_characters:
             char_str = " and ".join(detected_characters[:2])
-            story_context = f"When {char_str} cross paths in a private encounter, hidden desires and dangerous agreements begin to unfold."
+            story_context = f"When {char_str} cross paths, unexpected twists and dramatic events begin to unfold."
         else:
-            story_context = "When quiet neighborly encounters ignite forbidden desires, a scandalous secret is set into motion."
+            story_context = "When quiet encounters take an unexpected turn, a dramatic new chapter is set into motion."
 
         # Specific tailored touches based on dialogue keywords
-        if "beach" in full_text or "oil" in full_text:
-            story_context = "When a summer beach getaway turns up the heat, an innocent friendship spirals into a scandalous arrangement."
-        elif "recording" in full_text or "practice" in full_text:
-            story_context = "When private curiosity crosses the line into a secret agreement, a scandalous game begins."
+        if "battle" in full_text or "fight" in full_text:
+            story_context = "When tensions boil over into an all-out confrontation, everything changes in an instant."
+        elif "secret" in full_text or "truth" in full_text:
+            story_context = "When hidden truths come to light, an ordinary day turns into an unforgettable turning point."
 
         intro_speech = (
-            f"Welcome to Spicy Manga! Today, we are diving into {ch_name} of {series_name}. "
+            f"Welcome to Manga Recap! Today, we are diving into {ch_name} of {series_name}. "
             f"{story_context} "
-            f"Make sure to like and subscribe for more spicy recaps, and let's get right into the story!"
+            f"Make sure to like and subscribe for more manga recaps, and let's get right into the story!"
         )
 
         # 4. Formulate Clickable YouTube Titles (High CTR)
         title_options = [
-            f"He Made A Scandalous Deal With His Neighbor... | {series_name} - {ch_name} (Manga Recap)",
-            f"When Neighborly Encounters Go Too Far! | {series_name} [{ch_name}] Story Recap",
-            f"A Dangerous Arrangement Begins... | {series_name} {ch_name} Explained",
+            f"An Unexpected Turn Changes Everything... | {series_name} - {ch_name} (Manga Recap)",
+            f"When Secrets Come To Light! | {series_name} [{ch_name}] Story Recap",
+            f"A Dramatic Turning Point Begins... | {series_name} {ch_name} Explained",
         ]
 
         # 5. Formulate Full YouTube Description
         description = (
-            f"What happens when a seemingly harmless secret agreement spirals out of control? "
-            f"In {ch_name} of {series_name}, unexpected encounters ignite hidden desires and set a dramatic chain of events in motion!\n\n"
+            f"What happens when an ordinary moment spirals into an unexpected turning point? "
+            f"In {ch_name} of {series_name}, dramatic encounters set a thrilling chain of events in motion!\n\n"
             f"Make sure to LIKE 👍 and SUBSCRIBE 🔔 for the next chapter and more exciting manga recaps!\n\n"
             f"⏱️ Timestamps:\n"
             f"0:00 - Introduction & Story Hook\n"
-            f"0:15 - {ch_name}: The Secret Begins\n"
+            f"0:15 - {ch_name}: The Story Begins\n"
             f"3:00 - The Tension Rises\n"
             f"6:00 - Outro & Next Chapter Preview\n\n"
             f"📖 Series: {series_name}\n"
             f"📚 Chapter: {ch_name}\n"
-            f"🎙️ Narrator: Spicy Manga AI Recaps\n\n"
+            f"🎙️ Narrator: Manga Recap AI\n\n"
             f"⚠️ Disclaimer:\n"
             f"All manga artwork and story rights belong to their respective original authors and publishers. "
             f"This channel provides transformative commentary, educational summary, and story recap under Fair Use guidelines.\n\n"
-            f"#MangaRecap #ManhwaRecap #SpicyManga #Webtoon #MangaExplained #AnimeRecap"
+            f"#MangaRecap #ManhwaRecap #Webtoon #MangaExplained #AnimeRecap"
         )
 
         summary_data = {

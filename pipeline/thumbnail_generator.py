@@ -5,7 +5,7 @@ character frames and story moments, following the proven YouTube anime recap for
 - Layer 1: Darkened, blurred cinematic background panel from the chapter (30%).
 - Layer 2: Expressive, enhanced main character cutout/crop on the right side (60%).
 - Layer 3: High-contrast, 2-line stacked clickbait hook text on the left side.
-- Layer 4: Branded Spicy Manga channel logo badge watermark.
+- Layer 4: Branded channel logo badge watermark.
 """
 
 import os
@@ -36,7 +36,7 @@ class DynamicThumbnailGenerator:
         self.orig_frames_dir = self.chapter_dir / "frames_original"
         self.width = width
         self.height = height
-        self.logo_path = Path(logo_path) if logo_path else (Path("output") / "spicy_manga_logo.jpg")
+        self.logo_path = Path(logo_path) if logo_path else (Path("output") / "channel_logo.jpg")
 
     def _score_frame_for_character(self, img_path: Path) -> float:
         """
@@ -136,8 +136,8 @@ class DynamicThumbnailGenerator:
     def generate_thumbnail(
         self,
         output_file: Optional[Path] = None,
-        top_hook: str = "FORBIDDEN",
-        bottom_hook: str = "SECRET DEAL!"
+        top_hook: str = "THE STORY",
+        bottom_hook: str = "UNFOLDS!"
     ) -> Path:
         """
         Composes the finished 1280x720 YouTube recap thumbnail.
@@ -258,8 +258,8 @@ class DynamicThumbnailGenerator:
             stroke_width=13
         )
 
-        # 4. LAYER 4: Spicy Manga Channel Watermark Badge
-        logo_file = self.logo_path if (self.logo_path and self.logo_path.exists()) else Path("output/spicy_manga_logo.jpg")
+        # 4. LAYER 4: Channel Watermark Badge
+        logo_file = self.logo_path if (self.logo_path and self.logo_path.exists()) else Path("output/channel_logo.jpg")
         if logo_file.exists():
             try:
                 with Image.open(logo_file) as logo_img:

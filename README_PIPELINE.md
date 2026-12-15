@@ -64,12 +64,12 @@ workspace/
 
 ### 1. Run Complete Pipeline on a Series URL
 ```bash
-python run_pipeline.py --input "https://hentai20.io/manga/milf-exchange-plan/" --chapters 1 --split 6 --aspect 16:9
+python run_pipeline.py --input "https://example.com/manga/my-series/" --chapters 1 --split 6 --aspect 16:9
 ```
 
 ### 2. Run with ElevenLabs Studio Voice (`FSjbVsYdGQ5KJ6l0Ul2r`)
 ```bash
-python run_pipeline.py --input "./manga/milf-exchange-plan/chapter_01" --pipeline media --voice FSjbVsYdGQ5KJ6l0Ul2r --elevenlabs-key "YOUR_KEY"
+python run_pipeline.py --input "./manga/my-series/chapter_01" --pipeline media --voice FSjbVsYdGQ5KJ6l0Ul2r --elevenlabs-key "YOUR_KEY"
 ```
 *(If no ElevenLabs key is provided, it automatically falls back to Edge-TTS / Windows SAPI so rendering never stalls).*
 

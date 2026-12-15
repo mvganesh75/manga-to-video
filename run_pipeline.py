@@ -148,12 +148,12 @@ def process_single_chapter(
         if intro:
             try:
                 from pipeline.intro_generator import IntroGenerator, DEFAULT_INTRO_TEXT
-                logo_file = Path(logo_path).resolve() if logo_path else (Path("output") / "spicy_manga_logo.jpg")
+                logo_file = Path(logo_path).resolve() if logo_path else (Path("output") / "channel_logo.jpg")
                 if not logo_file.exists():
                     logo_file = None
                 intro_gen = IntroGenerator(
                     output_dir=chapter_dir,
-                    channel_name="Spicy Manga",
+                    channel_name="Manga Recap",
                     logo_path=logo_file,
                     voice=voice,
                     aspect=aspect,
@@ -198,9 +198,9 @@ def process_single_chapter(
             from pipeline.thumbnail_generator import DynamicThumbnailGenerator
             from pipeline.summary_generator import ChapterSummaryGenerator
             summary_info = ChapterSummaryGenerator(chapter_dir).analyze_script()
-            top_h = summary_info.get("thumbnail_hook", {}).get("top_line", "FORBIDDEN")
-            bot_h = summary_info.get("thumbnail_hook", {}).get("bottom_line", "SECRET DEAL!")
-            logo_f = Path(logo_path).resolve() if logo_path else (Path("output") / "spicy_manga_logo.jpg")
+            top_h = summary_info.get("thumbnail_hook", {}).get("top_line", "THE STORY")
+            bot_h = summary_info.get("thumbnail_hook", {}).get("bottom_line", "UNFOLDS!")
+            logo_f = Path(logo_path).resolve() if logo_path else (Path("output") / "channel_logo.jpg")
             thumb_gen = DynamicThumbnailGenerator(chapter_dir, logo_path=logo_f)
             thumb_path = thumb_gen.generate_thumbnail(top_hook=top_h, bottom_hook=bot_h)
 
@@ -318,7 +318,7 @@ def main():
         "--intro",
         action="store_true",
         default=False,
-        help="Generate and prepend a branded 'Spicy Manga' intro hook card and voiceover to chapter videos."
+        help="Generate and prepend a branded channel intro hook card and voiceover to chapter videos."
     )
     parser.add_argument(
         "--intro-text",
@@ -329,8 +329,8 @@ def main():
     parser.add_argument(
         "--logo",
         type=str,
-        default="output/spicy_manga_logo.jpg",
-        help="Path to YouTube channel logo image (default: output/spicy_manga_logo.jpg)."
+        default="output/channel_logo.jpg",
+        help="Path to YouTube channel logo image (default: output/channel_logo.jpg)."
     )
     parser.add_argument(
         "--pause", "--pause-duration",
@@ -511,9 +511,9 @@ def main():
                     out_f.write(f"  {clean_sname} - FULL SERIES / SUMMARY MANGA RECAP\n")
                     out_f.write(f"====================================================\n\n")
                     out_f.write(f"🔥 YOUTUBE TITLE SUGGESTIONS:\n")
-                    out_f.write(f"1. He Made A Scandalous Deal With His Neighbor... | {clean_sname} (Full Story Recap)\n")
-                    out_f.write(f"2. When A Dangerous Agreement Goes Too Far! | {clean_sname} [All Chapters Recap]\n")
-                    out_f.write(f"3. A Forbidden Secret Unfolds... | {clean_sname} Full Manga Summary\n\n")
+                    out_f.write(f"1. An Unexpected Turn Changes Everything... | {clean_sname} (Full Story Recap)\n")
+                    out_f.write(f"2. When Secrets Come To Light! | {clean_sname} [All Chapters Recap]\n")
+                    out_f.write(f"3. The Story Unfolds... | {clean_sname} Full Manga Summary\n\n")
                     out_f.write(f"📝 CHAPTER BREAKDOWNS:\n\n")
                     for s_file in all_summaries:
                         out_f.write(s_file.read_text(encoding="utf-8"))
@@ -531,7 +531,7 @@ def main():
         if os.path.isdir(input_source):
             input_path = Path(input_source).resolve()
 
-            # Check if this directory contains chapter subdirectories (e.g. manga/milf-exchange-plan)
+            # Check if this directory contains chapter subdirectories (e.g. manga/my-series)
             chapter_subdirs = sorted([
                 d for d in input_path.iterdir()
                 if d.is_dir() and (
@@ -653,9 +653,9 @@ def main():
                             out_f.write(f"  {clean_sname} - FULL SERIES / SUMMARY MANGA RECAP\n")
                             out_f.write(f"====================================================\n\n")
                             out_f.write(f"🔥 YOUTUBE TITLE SUGGESTIONS:\n")
-                            out_f.write(f"1. He Made A Scandalous Deal With His Neighbor... | {clean_sname} (Full Story Recap)\n")
-                            out_f.write(f"2. When A Dangerous Agreement Goes Too Far! | {clean_sname} [All Chapters Recap]\n")
-                            out_f.write(f"3. A Forbidden Secret Unfolds... | {clean_sname} Full Manga Summary\n\n")
+                            out_f.write(f"1. An Unexpected Turn Changes Everything... | {clean_sname} (Full Story Recap)\n")
+                            out_f.write(f"2. When Secrets Come To Light! | {clean_sname} [All Chapters Recap]\n")
+                            out_f.write(f"3. The Story Unfolds... | {clean_sname} Full Manga Summary\n\n")
                             out_f.write(f"📝 CHAPTER BREAKDOWNS:\n\n")
                             for s_file in all_summaries:
                                 out_f.write(s_file.read_text(encoding="utf-8"))

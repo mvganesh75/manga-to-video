@@ -2,7 +2,7 @@
 pipeline/script_polisher.py
 Cleans raw manga OCR text into natural, emotional, and grammatically smooth dialogue:
 1. Strips scanlation credits, web domains, and OCR debris (e.g. '.org', 'Th', 'Tla', 'unatscai').
-2. Corrects common OCR misspellings into natural English words (e.g. 'phssy' -> 'pussy', 'slper' -> 'super').
+2. Corrects common OCR misspellings into natural English words (e.g. 'slper' -> 'super', 'tlrns' -> 'turns').
 3. Injects natural conversational pauses (... , —) so dialogue sounds expressive and human.
 4. Converts aggressive ALL-CAPS into Sentence Case to prevent TTS from spelling words letter-by-letter.
 5. Automatically marks scanlation title/credit cards and empty noise as silent frames.
@@ -53,24 +53,12 @@ MANGA_OCR_FIXES = [
     (r'(?i)\bcarefll\b', 'careful'),
     (r'(?i)\bskinb\b', 'skin'),
     (r'(?i)\byolr\b', 'your'),
-    (r'(?i)\bham\s+jidong\b', 'Jidong'),
-    (r'(?i)\b(thyoteuoteved|mytealmoms|bufvod|nagafme)\b', ''),
     (r'(?i)\bfhthre\b', 'future'),
     (r'(?i)\bwoppv\b', 'worry'),
-    (r'(?i)\bgoen\b', 'Goeun'),
-    (r'(?i)\bphssy\b', 'pussy'),
     (r'(?i)\bslper\b', 'super'),
     (r'(?i)\btlrns\b', 'turns'),
     (r'(?i)\bmhch\b', 'much'),
     (r'(?i)\btolch\b', 'touch'),
-    (r'(?i)\bahj[lh]mmas?\b', 'Ajumma'),
-    (r'(?i)\bahj[lh]mma\'s\b', "Ajumma's"),
-    (r'(?i)\bgoeln\b', 'Goeun'),
-    (r'(?i)\bcoeun\b', 'Goeun'),
-    (r'(?i)\beu?hnnam\b', 'Eunnam'),
-    (r'(?i)\belnnam\b', 'Eunnam'),
-    (r'(?i)\bjidonc\b', 'Jidong'),
-    (r'(?i)\bjayeonc\b', 'Jayeong'),
     (r'(?i)\btnd\b', 'and'),
     (r'(?i)\bwolld\b', 'would'),
     (r'(?i)\bcold\b', 'could'),
@@ -80,7 +68,6 @@ MANGA_OCR_FIXES = [
     (r'(?i)\bforefinge\b', 'forefinger'),
     (r'(?i)\bmornincs\b', 'mornings'),
     (r'(?i)\bbiolocical\b', 'biological'),
-    (r'(?i)\bmasturbating\b', 'masturbating'),
     (r'(?i)\bhaangh\b', 'Haah...'),
     (r'(?i)\bky[a]+ll\b', 'Kyaa!'),
     (r'(?i)\bchopl?\b', 'chop'),
@@ -275,14 +262,10 @@ def clean_dialogue_line(text: str) -> str:
         s_punct = sentences[i + 1].strip()
         if s_text:
             s_text = s_text.capitalize()
-            for name in ['Goeun', 'Eunnam', 'Jidong', 'Ajumma', 'Jayeong', 'Kim', 'Park']:
-                s_text = re.sub(rf'(?i)\b{name}\b', name, s_text)
             reconstructed.append(f"{s_text}{s_punct}")
 
     if len(sentences) % 2 == 1 and sentences[-1].strip():
         last = sentences[-1].strip().capitalize()
-        for name in ['Goeun', 'Eunnam', 'Jidong', 'Ajumma', 'Jayeong', 'Kim', 'Park']:
-            last = re.sub(rf'(?i)\b{name}\b', name, last)
         reconstructed.append(last)
 
     # Insert natural speech bubble pause (...) between distinct sentences so characters don't rush

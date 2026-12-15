@@ -1,8 +1,8 @@
 @echo off
 chcp 65001 >nul
 setlocal EnableDelayedExpansion
-title Spicy Manga - Automated YouTube Pipeline
-color 0C
+title Manga-to-Video - Automated YouTube Pipeline
+color 0B
 
 :: If arguments are provided directly via command line, execute them directly
 if not "%~1"=="" (
@@ -13,7 +13,7 @@ if not "%~1"=="" (
 :MENU
 cls
 echo ===============================================================================
-echo           SPICY MANGA - AUTOMATED YOUTUBE MANGA-TO-VIDEO PIPELINE
+echo            MANGA-TO-VIDEO - AUTOMATED YOUTUBE NARRATION PIPELINE
 echo ===============================================================================
 echo.
 echo   [1] Pipeline 1: Extract ^& Slice Frames
@@ -50,8 +50,8 @@ echo ===========================================================================
 echo [1] Pipeline 1: Extract ^& Slice Frames (Ingestion)
 echo ===============================================================================
 echo.
-set /p SOURCE="Enter Manga URL or Local Folder [Press Enter for default: https://hentai20.io/manga/milf-exchange-plan/]: "
-if "!SOURCE!"=="" set SOURCE=https://hentai20.io/manga/milf-exchange-plan/
+set /p SOURCE="Enter Manga URL or Local Folder (e.g. https://... or ./manga/my-series): "
+if "!SOURCE!"=="" goto MENU
 set /p CH_RANGE="Enter Chapter Range (e.g. all, 1, 1-3) [Press Enter for all]: "
 if "!CH_RANGE!"=="" set CH_RANGE=all
 echo.
@@ -64,8 +64,8 @@ echo ===========================================================================
 echo [2] Pipeline 2: Extract Dialogues (OCR ^& Dialogue Polishing)
 echo ===============================================================================
 echo.
-set /p SOURCE="Enter Manga URL or Local Folder [Press Enter for default: https://hentai20.io/manga/milf-exchange-plan/]: "
-if "!SOURCE!"=="" set SOURCE=https://hentai20.io/manga/milf-exchange-plan/
+set /p SOURCE="Enter Manga URL or Local Folder (e.g. https://... or ./manga/my-series): "
+if "!SOURCE!"=="" goto MENU
 set /p CH_RANGE="Enter Chapter Range (e.g. all, 1, 1-3) [Press Enter for all]: "
 if "!CH_RANGE!"=="" set CH_RANGE=all
 echo.
@@ -78,8 +78,8 @@ echo ===========================================================================
 echo [3] Pipeline 3: Make Voice ^& 1080p Video (Media Composition)
 echo ===============================================================================
 echo.
-set /p SOURCE="Enter Manga URL or Local Folder [Press Enter for default: https://hentai20.io/manga/milf-exchange-plan/]: "
-if "!SOURCE!"=="" set SOURCE=https://hentai20.io/manga/milf-exchange-plan/
+set /p SOURCE="Enter Manga URL or Local Folder (e.g. https://... or ./manga/my-series): "
+if "!SOURCE!"=="" goto MENU
 set /p CH_RANGE="Enter Chapter Range (e.g. all, 1, 1-3) [Press Enter for all]: "
 if "!CH_RANGE!"=="" set CH_RANGE=all
 set /p VOICE="Enter Voice (e.g. adam, george, recap_male) [Press Enter for default: adam]: "
@@ -94,8 +94,8 @@ echo ===========================================================================
 echo [4] Pipeline 4: Create Summary Video ^& Final Thumbnail
 echo ===============================================================================
 echo.
-set /p SOURCE="Enter Manga URL or Local Folder [Press Enter for default: https://hentai20.io/manga/milf-exchange-plan/]: "
-if "!SOURCE!"=="" set SOURCE=https://hentai20.io/manga/milf-exchange-plan/
+set /p SOURCE="Enter Manga URL or Local Folder (e.g. https://... or ./manga/my-series): "
+if "!SOURCE!"=="" goto MENU
 set /p CH_RANGE="Enter Chapter Range (e.g. all, 1, 1-3) [Press Enter for all]: "
 if "!CH_RANGE!"=="" set CH_RANGE=all
 echo.
@@ -108,8 +108,8 @@ echo ===========================================================================
 echo [5] Run All Pipelines (Complete End-to-End)
 echo ===============================================================================
 echo.
-set /p SOURCE="Enter Manga URL or Local Folder [Press Enter for default: https://hentai20.io/manga/milf-exchange-plan/]: "
-if "!SOURCE!"=="" set SOURCE=https://hentai20.io/manga/milf-exchange-plan/
+set /p SOURCE="Enter Manga URL or Local Folder (e.g. https://... or ./manga/my-series): "
+if "!SOURCE!"=="" goto MENU
 set /p CH_RANGE="Enter Chapter Range (e.g. all, 1, 1-3) [Press Enter for all]: "
 if "!CH_RANGE!"=="" set CH_RANGE=all
 set /p VOICE="Enter Voice (e.g. adam, george, recap_male) [Press Enter for default: adam]: "
@@ -137,5 +137,5 @@ pause
 goto MENU
 
 :EXIT
-echo Exiting Spicy Manga Pipeline.
+echo Exiting Manga-to-Video Pipeline.
 exit /b 0

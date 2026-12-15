@@ -1,7 +1,7 @@
 """
 pipeline/intro_generator.py
 Generates a branded YouTube intro segment with channel logo and story explanation hook
-for the "Spicy Manga" YouTube channel.
+for your YouTube manga recap channel.
 """
 
 import os
@@ -13,8 +13,8 @@ from .config import get_ffmpeg_path, ASPECT_RATIOS, DEFAULT_ASPECT, ELEVENLABS_D
 from .tts_engine import TTSEngine
 
 DEFAULT_INTRO_TEXT = (
-    "Welcome to Spicy Manga! Today, we are diving into the first chapter of Milf Exchange Plan. "
-    "When quiet neighborly encounters ignite forbidden desires, a scandalous secret is set into motion. "
+    "Welcome back! Today, we are diving into the next chapter of this series. "
+    "As the story unfolds, unexpected twists and dramatic moments take center stage. "
     "Make sure to like and subscribe, and let's get right into the story!"
 )
 
@@ -28,7 +28,7 @@ class IntroGenerator:
     def __init__(
         self,
         output_dir: Path,
-        channel_name: str = "Spicy Manga",
+        channel_name: str = "Manga Recap",
         logo_path: Optional[Path] = None,
         voice: Optional[str] = None,
         aspect: str = DEFAULT_ASPECT,
